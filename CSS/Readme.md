@@ -4140,11 +4140,79 @@ Adding the `inset` keyword **places the shadow inside the element**, instead of 
 
 &nbsp;
 
-## issues w/ Styling Search inputs, Checkboxes, & Radios (`appearance: none`)
+## Styling Restrictions (`appearance: none`)
+
+Browsers apply _default styling_ to a lot of elements. in the case of input elements, your ability to style them with CSS can feel rather _restricted_.
+
+So, you may want to use `appearance: none` to **hide aspects of the default element** and build your own instead.
+
+in other words, it is used to **remove default browser styling** and allow custom styling.
+
+For example, this would hide the default checkboxes for a checkbox input, allowing you to use _custom indicators_ like a green tick and a red X to show the state.
+
+- For a search input, **WebKit** based browsers will show a _default_ search icon and a cancel button.
+  - Hiding these allows you to create your own indicators that would appear on all browsers.
+
+```css
+.checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  vertical-align: middle;
+}
+
+.checkbox:hover {
+  border-color: #888;
+}
+
+.checkbox:checked {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox:focus {
+  outline: 2px solid #90caf9;
+  outline-offset: 2px;
+}
+```
 
 &nbsp;
 
+The `appearance: none` CSS property gives you **complete control over the styling**, but it does come with some things to look out for:
+
+- The default interactive components of input elements include features such as **focus** and **error indicators** which you will need to ensure aren't lost.
+
+Creating consistent _cross-platform_ styling is a great reason to use this property.
+
+You can also use it to ensure that _tap targets_ on a mobile device are large enough, or that the colors of a checkbox have enough _contrast_.
+
 &nbsp;
+
+## Styling Special input Elements (`datetime-local` & `color`)
+
+These special types of inputs rely on complex _pseudo-elements_ to create things like the **date** and **color pickers**. 
+
+This presents a significant challenge for styling these inputs. 
+
+One challenge is that, because the default styling depends entirely on the browser, CSS that makes the picker look right in one browser may produce a very different result in another.
 
 &nbsp;
 

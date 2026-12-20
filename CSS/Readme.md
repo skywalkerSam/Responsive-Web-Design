@@ -4208,13 +4208,37 @@ You can also use it to ensure that _tap targets_ on a mobile device are large en
 
 ## Styling Special input Elements (`datetime-local` & `color`)
 
-These special types of inputs rely on complex _pseudo-elements_ to create things like the **date** and **color pickers**. 
+These special types of inputs rely on complex _pseudo-elements_ to create things like the **date** and **color pickers**.
 
-This presents a significant challenge for styling these inputs. 
+```html
+<form>
+  <!-- date -->
+  <label for="birthdate">Select your birthdate:</label>
+  <input type="date" id="birthdate" name="birthdate" />
+
+  <!-- color -->
+  <label for="favorite-color">Pick your favorite color:</label>
+  <input type="color" id="favorite-color" name="favorite-color" />
+</form>
+```
+
+This presents a significant challenge for styling these inputs.
 
 One challenge is that, because the default styling depends entirely on the browser, CSS that makes the picker look right in one browser may produce a very different result in another.
 
+Another may be the **complexity** of the _pseudo-element_.
+
+Consider the `date` selector; there are a lot of moving parts here and the complex structure of the _pseudo-element_ might pose a significant challenge in applying styling to the right areas.
+
+With these complex elements, you also run the risk of accidentally **losing important functionality** when you manually _style_ them.
+
+- Not only could you lose important indicators like the focus state or selected item, but you could potentially break the selector entirely.
+
+For these reasons many developers rely on JavaScript libraries or custom components entirely instead of using the browser's built-in components.
+
 &nbsp;
+
+##
 
 &nbsp;
 
